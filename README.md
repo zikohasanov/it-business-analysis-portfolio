@@ -6,11 +6,11 @@ The projects are learning and portfolio exercises, not representations of paid c
 
 ## Case studies
 
-| Case | Domain | First deliverable | Status |
+| Case | Domain | Documentation | Prototype source and verification |
 |---|---|---|---|
-| [QuickBite](quickbite/README.md) | Food ordering and delivery | Project overview, BRD, process flows, order lifecycle and 24 proposed acceptance tests | Draft for review |
-| [MedNova Healthcare](mednova/README.md) | Healthcare appointment booking | Sanitized requirements overview, proposed process and 10 acceptance conditions | BRD/SRS case study; not implemented |
-| [RentMate](rentmate/README.md) | Student housing and roommate discovery | React/TypeScript frontend feature analysis, 8 proposed requirements and backend roadmap | Frontend prototype; backend pending |
+| [QuickBite](quickbite/README.md) | Food ordering and delivery | BRD, proposed process flows, order lifecycle and 24 draft acceptance tests | [Python local browser demo](quickbite/prototype/README.md) — 15 executable tests passed |
+| [MedNova Healthcare](mednova/README.md) | Healthcare appointment booking | Requirements overview, proposed process and 10 acceptance conditions | [Python/SQLite local booking API and CLI](mednova/prototype/README.md) — 13 executable tests passed |
+| [RentMate](rentmate/README.md) | Student housing and roommate discovery | React/TypeScript prototype analysis, 8 proposed requirements and backend roadmap | [Sanitized React/TypeScript source](rentmate/prototype/README.md) — 7 helper tests passed; full build unverified, backend pending |
 
 ## Documentation approach
 
@@ -24,6 +24,10 @@ The portfolio will grow incrementally, with each update tied to a concrete artif
 
 ## Start here
 
-The [QuickBite order lifecycle and acceptance test design](quickbite/order-lifecycle-and-uat.md) demonstrates how to turn business requirements into an explicit status model, exception paths, authorization controls and test scenarios. The current release is a design draft, not a tested implementation. Upcoming: formal BPMN diagrams, decision tables, and an API contract.
+The [QuickBite order lifecycle and acceptance test design](quickbite/order-lifecycle-and-uat.md) demonstrates how to turn business requirements into an explicit status model, exception paths, authorization controls and test scenarios. The 24 original acceptance conditions remain design drafts; a separate local prototype has executable tests for selected rules, not completed production UAT. Upcoming: formal BPMN diagrams, decision tables, and an API contract.
 
 For requirements around concurrency and exception handling, see [MedNova](mednova/README.md). For product discovery, prototype analysis and MVP prioritization, see [RentMate](rentmate/README.md). The case studies are publicly readable and do not include personal or confidential source data.
+
+## Running the demonstrations
+
+Each project links to its own code, setup instructions, tests and limitations. All use fictional/synthetic data or browser-local state. None is a live production service; no real payments, patient data or secure account authentication are implied.
