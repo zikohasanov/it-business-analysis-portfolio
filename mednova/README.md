@@ -1,6 +1,6 @@
 # MedNova Healthcare — Appointment Management
 
-**Portfolio case study · AI-assisted · Fictional business scenario · Requirements design (not implemented)**
+**Portfolio case study · AI-assisted · Fictional business scenario · Requirements design + runnable local prototype**
 
 ## Business problem
 
@@ -68,4 +68,8 @@ This is a proposed flowchart, not an observed process or formal BPMN diagram.
 
 ## Status and next steps
 
-The original learning exercise produced a draft BRD/SRS and acceptance criteria. This public summary is deliberately sanitized. It contains no client records or internal source document. Next: validate assumptions, model formal BPMN swimlanes, specify the slot-reservation API and turn acceptance conditions into executable tests. No deployment, clinical validation or test execution is claimed.
+The original learning exercise produced a draft BRD/SRS and acceptance criteria. This public summary is deliberately sanitized. It contains no client records or internal source document. Next: validate assumptions, model formal BPMN swimlanes, specify the slot-reservation API and turn acceptance conditions into executable tests. The case study acceptance conditions are not executed against a real clinical system. A separate local synthetic-data prototype and its executable tests are available below.
+
+## Runnable code
+
+[Open the prototype and setup instructions](prototype/README.md). The Python/SQLite demo illustrates booking conflicts, appointment lifecycle and simulated access decisions. Thirteen local tests passed, including concurrent booking and a local HTTP workflow. It is not a production healthcare system: data is synthetic and in-memory, authentication is simulated, and reminders and deployment are not implemented.
