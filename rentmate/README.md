@@ -71,3 +71,7 @@ Frontend prototype created with AI assistance. Backend, security, moderation con
 ## Frontend source code
 
 [Open the sanitized React/TypeScript prototype and setup instructions](prototype/README.md). Seven dependency-free helper tests and the Vite production build passed; a browser smoke test could not be completed in the available environment. No backend or secure authentication is implemented. This is a demo, not a live accommodation marketplace.
+
+## Market validation
+
+[Competitor review and proposed student discovery experiment](market-validation.md) compares existing local alternatives and defines a measurable decision-aid hypothesis. Public desk research only; interviews and demand validation remain pending.
