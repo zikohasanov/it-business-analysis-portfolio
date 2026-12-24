@@ -7,7 +7,7 @@ A sanitized adaptation of the original 6,304-line React/TypeScript prototype sup
 Requires Node.js 18+ and npm. From this directory:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -17,7 +17,7 @@ Open the local address printed by Vite (normally http://localhost:5173). To crea
 npm test
 ```
 
-Seven dependency-free Node test cases cover compatibility scoring, insufficient information, smoke and budget conflicts, move-in date mismatch, utility totals, and formatting. All seven were run against the helper code and passed. The complete sanitized TSX was syntax-parsed in six top-level chunks. Dependency installation, full Vite build and browser integration tests have **not yet been verified** in the available read-only environment.
+Seven dependency-free Node test cases cover compatibility scoring, insufficient information, smoke and budget conflicts, move-in date mismatch, utility totals, and formatting. All seven were run against the helper code and passed. The complete sanitized TSX was syntax-parsed in six top-level chunks. The official npm dependency installation succeeded; the generated lockfile is included. `npm test` passed **7/7** and `npm run build` completed successfully using Node.js 24.24.0 and Vite 6.3.6 (1,575 modules transformed). Browser smoke testing was attempted, but the local Chromium binary is unavailable and the managed browser cannot reach the loopback preview. Browser interactions are therefore not yet verified.
 
 ## Demo usage
 
