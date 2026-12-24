@@ -70,4 +70,4 @@ Frontend prototype created with AI assistance. Backend, security, moderation con
 
 ## Frontend source code
 
-[Open the sanitized React/TypeScript prototype and setup instructions](prototype/README.md). Seven dependency-free helper tests passed and the TSX was syntax-checked. The full dependency build and browser integration tests remain unverified; no backend or secure authentication is implemented. This is a demo, not a live accommodation marketplace.
+[Open the sanitized React/TypeScript prototype and setup instructions](prototype/README.md). Seven dependency-free helper tests and the Vite production build passed; a browser smoke test could not be completed in the available environment. No backend or secure authentication is implemented. This is a demo, not a live accommodation marketplace.
