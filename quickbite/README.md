@@ -47,3 +47,7 @@ No baseline data exists for this fictional case. Before treating these targets a
 - [BRD and requirement traceability draft](requirements.md)
 - [Proposed order lifecycle, process flows and 24 acceptance tests](order-lifecycle-and-uat.md)
 - Next sprint: formal AS-IS/TO-BE BPMN swimlanes, decision table and review of open policy decisions. The lifecycle and tests remain draft and have not been executed.
+
+## Runnable code
+
+[Open the Python browser prototype and setup instructions](prototype/README.md). The local in-memory simulation demonstrates role-based order progression, payment readiness and settlement, cancellation handling, audit history and reporting. Fifteen executable tests passed locally, including loopback HTTP requests. This demonstrates selected requirements; it is not a deployed service, full production implementation, real payment integration or completed UAT.
