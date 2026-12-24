@@ -11,7 +11,7 @@ Requires Python 3.10+ (standard library only). Download this folder or clone the
     cd quickbite/prototype
     python app.py
 
-Open http://127.0.0.1:8080 in a browser. To choose another local port, run \`python app.py --port 8081\`.
+Open http://127.0.0.1:8080 in a browser. To choose another local port, run `python app.py --port 8081`.
 
 Run automated tests:
 
@@ -29,8 +29,8 @@ Run automated tests:
 
 ## Architecture
 
-- \`app.py\`: in-memory service, JSON HTTP API, embedded responsive HTML/JS UI; uses integer minor currency units (AZN) for totals.
-- \`test_app.py\`: automated domain and real loopback HTTP tests.
+- `app.py`: in-memory service, JSON HTTP API, embedded responsive HTML/JS UI; uses integer minor currency units (AZN) for totals.
+- `test_app.py`: automated domain and real loopback HTTP tests.
 - Simulated actors use the explicit X-Demo-Actor header. This makes role simulation visible for a BA demo; it is **not** authentication.
 - Only localhost binding; do not expose this server to other computers. All data is synthetic and disappears when the process restarts.
 
