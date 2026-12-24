@@ -10,7 +10,7 @@ The projects are learning and portfolio exercises, not representations of paid c
 |---|---|---|---|
 | [QuickBite](quickbite/README.md) | Food ordering and delivery | BRD, proposed process flows, order lifecycle and 24 draft acceptance tests | [Python local browser demo](quickbite/prototype/README.md) — 15 executable tests passed |
 | [MedNova Healthcare](mednova/README.md) | Healthcare appointment booking | Requirements overview, proposed process and 10 acceptance conditions | [Python/SQLite local booking API and CLI](mednova/prototype/README.md) — 13 executable tests passed |
-| [RentMate](rentmate/README.md) | Student housing and roommate discovery | React/TypeScript prototype analysis, 8 proposed requirements and backend roadmap | [Sanitized React/TypeScript source](rentmate/prototype/README.md) — 7 helper tests passed; full build unverified, backend pending |
+| [RentMate](rentmate/README.md) | Student housing and roommate discovery | React/TypeScript prototype analysis, 8 proposed requirements and backend roadmap | [Sanitized React/TypeScript source](rentmate/prototype/README.md) — Vite production build and 7 helper tests passed; browser smoke unverified, backend pending |
 
 ## Documentation approach
 
