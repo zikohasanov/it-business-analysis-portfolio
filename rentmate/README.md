@@ -20,7 +20,7 @@ The supplied React/TypeScript prototype includes these identifiable interface an
 | Saved items and communication | Local-state favorites and conversation UI |
 | Administration concepts | Report, notification and audit history state |
 
-The prototype uses browser `localStorage` and fictional seed data. It does **not** establish secure authentication, shared multi-user persistence, real-time messaging, production moderation or server-side authorization. Source data and sample contact records are not published here.
+The prototype uses browser `localStorage` and fictional seed data. It does **not** establish secure authentication, shared multi-user persistence, real-time messaging, production moderation or server-side authorization. Original sample contact records are excluded; the published source uses sanitized fictional demonstration data and local placeholders.
 
 ## MVP user journey
 
@@ -67,3 +67,7 @@ Search transparency and trust are more important than claims of an AI matching a
 ## Status
 
 Frontend prototype created with AI assistance. Backend, security, moderation controls, interviews, cross-device testing and launch validation remain future work. No transactions, active user metrics or verified business impact are claimed.
+
+## Frontend source code
+
+[Open the sanitized React/TypeScript prototype and setup instructions](prototype/README.md). Seven dependency-free helper tests passed and the TSX was syntax-checked. The full dependency build and browser integration tests remain unverified; no backend or secure authentication is implemented. This is a demo, not a live accommodation marketplace.
