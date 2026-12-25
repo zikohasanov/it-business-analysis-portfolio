@@ -46,7 +46,7 @@ No baseline data exists for this fictional case. Before treating these targets a
 
 - [BRD and requirement traceability draft](requirements.md)
 - [Proposed order lifecycle, process flows and 24 acceptance tests](order-lifecycle-and-uat.md)
-- Next sprint: formal AS-IS/TO-BE BPMN swimlanes, decision table and review of open policy decisions. The lifecycle and tests remain draft and have not been executed.
+- [BPMN 2.0 AS-IS, TO-BE and cancellation swimlanes + decision table](process/README.md) (v1.2 proposed, non-executable; static validation only). Open policy decisions and formal UAT remain pending.
 
 ## Runnable code
 

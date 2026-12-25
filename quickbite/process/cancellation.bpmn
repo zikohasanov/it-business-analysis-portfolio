@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_cancellation" targetNamespace="https://example.invalid/quickbite/cancellation">
+  <bpmn:process id="Process_cancellation" name="QuickBite TO-BE — cancellation case and latest-state check" isExecutable="false">
+    <bpmn:documentation>A separate cancellation case for ST-12 and ST-15. No automatic approval or refund promise. Authorization, stage, policy, and current version must be checked atomically; picked-up/terminal orders never ordinary-cancel. Settlement status is independent; see decision table. The demo simulates these rules; remaining provider and approvals are proposed.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_cancellation">
+      <bpmn:lane id="Lane_cancellation_0" name="Customer">
+        <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_cancellation_1" name="Platform">
+        <bpmn:flowNodeRef>C</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>D</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Z</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>L</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Q</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>X</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_cancellation_2" name="Approver">
+        <bpmn:flowNodeRef>P</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>K</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S" name="Cancellation request">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="R" name="Request cancellation">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="C" name="Verify ownership; deduplicate">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="G" name="New eligible request?">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="D" name="Return existing outcome or deny">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E0" name="No new case">
+      <bpmn:incoming>F5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="N" name="Record REQUESTED">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="P" name="Decide under approved policy or observe withdrawal">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="K" name="Approved?">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Z" name="Record denied or withdrawn">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E1" name="Order unchanged">
+      <bpmn:incoming>F10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="L" name="Lock; re-check state and version">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Q" name="Still eligible?">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="X" name="Atomic CANCELLED plus audit">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="T" name="Initiate idempotent settlement">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E2" name="Case approved">
+      <bpmn:incoming>F16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="R"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="R" targetRef="C"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="C" targetRef="G"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="G" targetRef="D" name="No"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="D" targetRef="E0"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="G" targetRef="N" name="Yes"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="N" targetRef="P"/>
+    <bpmn:sequenceFlow id="F8" sourceRef="P" targetRef="K"/>
+    <bpmn:sequenceFlow id="F9" sourceRef="K" targetRef="Z" name="No / withdrawn"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Z" targetRef="E1"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="K" targetRef="L" name="Yes"/>
+    <bpmn:sequenceFlow id="F12" sourceRef="L" targetRef="Q"/>
+    <bpmn:sequenceFlow id="F13" sourceRef="Q" targetRef="Z" name="No"/>
+    <bpmn:sequenceFlow id="F14" sourceRef="Q" targetRef="X" name="Yes"/>
+    <bpmn:sequenceFlow id="F15" sourceRef="X" targetRef="T"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="T" targetRef="E2"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_cancellation">
+    <bpmndi:BPMNPlane id="Plane_cancellation" bpmnElement="Process_cancellation">
+      <bpmndi:BPMNShape id="Shape_Lane_cancellation_0" bpmnElement="Lane_cancellation_0" isHorizontal="true">
+        <dc:Bounds x="60" y="40" width="2340" height="175"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_cancellation_1" bpmnElement="Lane_cancellation_1" isHorizontal="true">
+        <dc:Bounds x="60" y="215" width="2340" height="175"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_cancellation_2" bpmnElement="Lane_cancellation_2" isHorizontal="true">
+        <dc:Bounds x="60" y="390" width="2340" height="175"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S" bpmnElement="S">
+        <dc:Bounds x="133.0" y="105.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="80" y="155.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_R" bpmnElement="R">
+        <dc:Bounds x="267.0" y="92.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_C" bpmnElement="C">
+        <dc:Bounds x="452.0" y="267.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_G" bpmnElement="G" isMarkerVisible="true">
+        <dc:Bounds x="688.0" y="280.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="330.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_D" bpmnElement="D">
+        <dc:Bounds x="822.0" y="220.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_E0" bpmnElement="E0">
+        <dc:Bounds x="1058.0" y="233.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1005" y="283.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_N" bpmnElement="N">
+        <dc:Bounds x="822.0" y="314.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_P" bpmnElement="P">
+        <dc:Bounds x="1007.0" y="442.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_K" bpmnElement="K" isMarkerVisible="true">
+        <dc:Bounds x="1243.0" y="455.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1190" y="505.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Z" bpmnElement="Z">
+        <dc:Bounds x="1562.0" y="220.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_E1" bpmnElement="E1">
+        <dc:Bounds x="1798.0" y="233.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1745" y="283.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_L" bpmnElement="L">
+        <dc:Bounds x="1377.0" y="314.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Q" bpmnElement="Q" isMarkerVisible="true">
+        <dc:Bounds x="1613.0" y="327.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1560" y="377.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_X" bpmnElement="X">
+        <dc:Bounds x="1747.0" y="314.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T" bpmnElement="T">
+        <dc:Bounds x="1932.0" y="267.5" width="146" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_E2" bpmnElement="E2">
+        <dc:Bounds x="2168.0" y="280.5" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2115" y="330.5" width="150" height="33"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F1" bpmnElement="F1">
+        <di:waypoint x="177.0" y="127.5"/>
+        <di:waypoint x="267.0" y="127.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F2" bpmnElement="F2">
+        <di:waypoint x="413.0" y="127.5"/>
+        <di:waypoint x="432.5" y="127.5"/>
+        <di:waypoint x="432.5" y="302.5"/>
+        <di:waypoint x="452.0" y="302.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F3" bpmnElement="F3">
+        <di:waypoint x="598.0" y="302.5"/>
+        <di:waypoint x="688.0" y="302.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F4" bpmnElement="F4">
+        <di:waypoint x="710" y="280.5"/>
+        <di:waypoint x="710" y="255.5"/>
+        <di:waypoint x="822.0" y="255.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="701.0" y="230.5" width="130" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F5" bpmnElement="F5">
+        <di:waypoint x="968.0" y="255.5"/>
+        <di:waypoint x="1058.0" y="255.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F6" bpmnElement="F6">
+        <di:waypoint x="710" y="324.5"/>
+        <di:waypoint x="710" y="349.5"/>
+        <di:waypoint x="822.0" y="349.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="701.0" y="324.5" width="130" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F7" bpmnElement="F7">
+        <di:waypoint x="968.0" y="349.5"/>
+        <di:waypoint x="987.5" y="349.5"/>
+        <di:waypoint x="987.5" y="477.5"/>
+        <di:waypoint x="1007.0" y="477.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F8" bpmnElement="F8">
+        <di:waypoint x="1153.0" y="477.5"/>
+        <di:waypoint x="1243.0" y="477.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F9" bpmnElement="F9">
+        <di:waypoint x="1265" y="455.5"/>
+        <di:waypoint x="1265" y="255.5"/>
+        <di:waypoint x="1562.0" y="255.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1348.5" y="230.5" width="130" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10">
+        <di:waypoint x="1708.0" y="255.5"/>
+        <di:waypoint x="1798.0" y="255.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11">
+        <di:waypoint x="1287" y="477.5"/>
+        <di:waypoint x="1350" y="477.5"/>
+        <di:waypoint x="1350" y="349.5"/>
+        <di:waypoint x="1377" y="349.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1323" y="403.5" width="130" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12">
+        <di:waypoint x="1523.0" y="349.5"/>
+        <di:waypoint x="1613.0" y="349.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13">
+        <di:waypoint x="1635" y="327.5"/>
+        <di:waypoint x="1635" y="290.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1608" y="299.0" width="130" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F14" bpmnElement="F14">
+        <di:waypoint x="1657.0" y="349.5"/>
+        <di:waypoint x="1747.0" y="349.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1637.0" y="324.5" width="130" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F15" bpmnElement="F15">
+        <di:waypoint x="1893.0" y="349.5"/>
+        <di:waypoint x="1912.5" y="349.5"/>
+        <di:waypoint x="1912.5" y="302.5"/>
+        <di:waypoint x="1932.0" y="302.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F16" bpmnElement="F16">
+        <di:waypoint x="2078.0" y="302.5"/>
+        <di:waypoint x="2168.0" y="302.5"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

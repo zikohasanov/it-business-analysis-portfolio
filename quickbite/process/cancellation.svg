@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="601" viewBox="0 0 2400 601"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L0 6L8 3z" fill="#475569"/></marker></defs><rect width="100%" height="100%" fill="#f8fafc"/><text x="20" y="26" font-size="18" font-family="sans-serif" font-weight="bold" fill="#0f172a">QuickBite TO-BE — cancellation case and latest-state check</text>
+<rect x="60" y="40" width="2340" height="175" fill="#ffffff" stroke="#94a3b8"/><rect x="60" y="40" width="36" height="175" fill="#dbeafe" stroke="#94a3b8"/><text transform="translate(83 127.5) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">Customer</text>
+<rect x="60" y="215" width="2340" height="175" fill="#f1f5f9" stroke="#94a3b8"/><rect x="60" y="215" width="36" height="175" fill="#dbeafe" stroke="#94a3b8"/><text transform="translate(83 302.5) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">Platform</text>
+<rect x="60" y="390" width="2340" height="175" fill="#ffffff" stroke="#94a3b8"/><rect x="60" y="390" width="36" height="175" fill="#dbeafe" stroke="#94a3b8"/><text transform="translate(83 477.5) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">Approver</text>
+<polyline points="177.0,127.5 267.0,127.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="413.0,127.5 432.5,127.5 432.5,302.5 452.0,302.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="598.0,302.5 688.0,302.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="710,280.5 710,255.5 822.0,255.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="766.0" y="240.5" font-size="11" text-anchor="middle" font-family="sans-serif" stroke="white" stroke-width="3" paint-order="stroke">No</text>
+<polyline points="968.0,255.5 1058.0,255.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="710,324.5 710,349.5 822.0,349.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="766.0" y="334.5" font-size="11" text-anchor="middle" font-family="sans-serif" stroke="white" stroke-width="3" paint-order="stroke">Yes</text>
+<polyline points="968.0,349.5 987.5,349.5 987.5,477.5 1007.0,477.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="1153.0,477.5 1243.0,477.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="1265,455.5 1265,255.5 1562.0,255.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="1413.5" y="240.5" font-size="11" text-anchor="middle" font-family="sans-serif" stroke="white" stroke-width="3" paint-order="stroke">No / withdrawn</text>
+<polyline points="1708.0,255.5 1798.0,255.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="1287,477.5 1350,477.5 1350,349.5 1377,349.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="1388" y="413.5" font-size="11" text-anchor="middle" font-family="sans-serif" stroke="white" stroke-width="3" paint-order="stroke">Yes</text>
+<polyline points="1523.0,349.5 1613.0,349.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="1635,327.5 1635,290.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="1673" y="309.0" font-size="11" text-anchor="middle" font-family="sans-serif" stroke="white" stroke-width="3" paint-order="stroke">No</text>
+<polyline points="1657.0,349.5 1747.0,349.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="1702.0" y="334.5" font-size="11" text-anchor="middle" font-family="sans-serif" stroke="white" stroke-width="3" paint-order="stroke">Yes</text>
+<polyline points="1893.0,349.5 1912.5,349.5 1912.5,302.5 1932.0,302.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="2078.0,302.5 2168.0,302.5" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="155" cy="127.5" r="22.0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="155" y="166.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Cancellation request</text>
+<rect x="267.0" y="92.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="340" y="131.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Request cancellation</text>
+<rect x="452.0" y="267.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="525" y="299.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Verify ownership;</text>
+<text x="525" y="313.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">deduplicate</text>
+<path d="M710 280.5 L732.0 302.5 L710 324.5 L688.0 302.5 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="710" y="307.5" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#b45309">×</text>
+<text x="710" y="341.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">New eligible</text>
+<text x="710" y="355.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">request?</text>
+<rect x="822.0" y="220.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="895" y="252.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Return existing</text>
+<text x="895" y="266.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">outcome or deny</text>
+<circle cx="1080" cy="255.5" r="22.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="4"/>
+<text x="1080" y="294.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">No new case</text>
+<rect x="822.0" y="314.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="895" y="353.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Record REQUESTED</text>
+<rect x="1007.0" y="442.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="1080" y="467.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Decide under approved</text>
+<text x="1080" y="481.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">policy or observe</text>
+<text x="1080" y="495.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">withdrawal</text>
+<path d="M1265 455.5 L1287.0 477.5 L1265 499.5 L1243.0 477.5 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="1265" y="482.5" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#b45309">×</text>
+<text x="1265" y="516.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Approved?</text>
+<rect x="1562.0" y="220.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="1635" y="252.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Record denied or</text>
+<text x="1635" y="266.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">withdrawn</text>
+<circle cx="1820" cy="255.5" r="22.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="4"/>
+<text x="1820" y="294.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Order unchanged</text>
+<rect x="1377.0" y="314.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="1450" y="346.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Lock; re-check state</text>
+<text x="1450" y="360.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">and version</text>
+<path d="M1635 327.5 L1657.0 349.5 L1635 371.5 L1613.0 349.5 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="1635" y="354.5" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#b45309">×</text>
+<text x="1635" y="388.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Still eligible?</text>
+<rect x="1747.0" y="314.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="1820" y="346.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Atomic CANCELLED plus</text>
+<text x="1820" y="360.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">audit</text>
+<rect x="1932.0" y="267.5" width="146" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="2005" y="299.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Initiate idempotent</text>
+<text x="2005" y="313.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">settlement</text>
+<circle cx="2190" cy="302.5" r="22.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="4"/>
+<text x="2190" y="341.5" font-family="sans-serif" text-anchor="middle" font-size="11" fill="#0f172a">Case approved</text>
+</svg>
