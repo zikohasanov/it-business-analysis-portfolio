@@ -1,0 +1,9 @@
+Created: PT-000001 PENDING
+Timeout: UNKNOWN
+Unsafe retry blocked: Invoice already pending, unknown, or successful: reconcile first
+Review queue: [{'reference': 'PT-000001', 'reason': 'TIMEOUT', 'age_seconds': 0, 'status': 'UNKNOWN', 'recommended_action': 'Reconcile; do not retry'}]
+Reconciled: SUCCESS
+Contradiction remains: SUCCESS [{'reference': 'PT-000001', 'reason': 'TERMINAL_CONFLICT', 'age_seconds': 0, 'status': 'SUCCESS', 'recommended_action': 'Manual review'}]
+Audit: [(1, 'CREATED', 'PENDING'), (2, 'TIMEOUT', 'UNKNOWN'), (3, 'RECONCILIATION', 'SUCCESS'), (4, 'TERMINAL_CONFLICT', 'SUCCESS')]
+
+Verification: Python 3.12.16; 25 tests executed, all passed, 27 Dec 2026.
