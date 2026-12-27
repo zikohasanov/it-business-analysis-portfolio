@@ -12,6 +12,8 @@ The projects are learning and portfolio exercises, not representations of paid c
 | [MedNova Healthcare](mednova/README.md) | Healthcare appointment booking | Requirements overview, proposed process and 10 acceptance conditions | [Python/SQLite local booking API and CLI](mednova/prototype/README.md) — 13 executable tests passed |
 | [RentMate](rentmate/README.md) | Student housing and roommate discovery | React/TypeScript prototype analysis, 8 proposed requirements and backend roadmap | [Sanitized React/TypeScript source](rentmate/prototype/README.md) — Vite production build and 7 helper tests passed; browser smoke unverified, backend pending |
 
+| [PayTrace](paytrace/README.md) | Fintech payment exception handling | Functional requirements, state and decision table, process diagram and traceability | [Python simulator](paytrace/README.md) — 25 executable local tests passed; no real financial integration |
+
 ## Documentation approach
 
 - Define the business problem, scope, stakeholders, and success measures.
