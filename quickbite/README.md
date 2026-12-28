@@ -48,6 +48,8 @@ No baseline data exists for this fictional case. Before treating these targets a
 - [Proposed order lifecycle, process flows and 24 acceptance tests](order-lifecycle-and-uat.md)
 - [BPMN 2.0 AS-IS, TO-BE and cancellation swimlanes + decision table](process/README.md) (v1.2 proposed, non-executable; static validation only). Open policy decisions and formal UAT remain pending.
 
+- [Source-based API contract, proposed data model and 8 traceable gaps](data-api-contract.md) (v1.3; current vs. target behavior, no new UAT).
+
 ## Runnable code
 
 [Open the Python browser prototype and setup instructions](prototype/README.md). The local in-memory simulation demonstrates role-based order progression, payment readiness and settlement, cancellation handling, audit history and reporting. Fifteen executable tests passed locally, including loopback HTTP requests. This demonstrates selected requirements; it is not a deployed service, full production implementation, real payment integration or completed UAT.
