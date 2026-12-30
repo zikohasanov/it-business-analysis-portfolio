@@ -1,5 +1,5 @@
 # PayTrace — Payment Exception Handling
-**Version 1.0 | 27 December 2026 | AI-assisted, self-initiated IT Business Analysis portfolio exercise**
+**Version 1.1 | 30 December 2026 | AI-assisted, self-initiated IT Business Analysis portfolio exercise**
 
 A fictional payment-provider simulator, using synthetic data only. No money is moved; there is no payment SDK, integration, real client or production deployment.
 
@@ -18,6 +18,8 @@ python simulator.py
 python -m unittest -v
 ```
 Verified 27 December 2026, Python 3.12.16: **25 executable unit tests passed**, CLI demo ran successfully. This is local verification, not real user acceptance testing (UAT), concurrency or fault-tolerance evidence.
+
+30 December 2026: **31/31 tests passed** (25 original + 6 new characterization tests). [Late evidence and invoice-risk review](late-evidence-review.md) reproduces a conflict after an explicit retry and proposes controls; these controls are not implemented.
 
 ## Process: timeout and reconciliation
 ```mermaid
@@ -92,7 +94,7 @@ Public Python methods: create, get, timeout, processor_event, reconcile, cases, 
 ## Risk and next iteration
 - In-memory sequential state is lost on restart. Implement durable transactional persistence and unique constraints before concurrency tests.
 - Real systems require authenticated and verified processor evidence, access control, reconciliation windows, privacy, monitoring, incident recovery and applicable payment compliance. None of this is implemented or asserted.
-- Manual conflict resolution workflow and late contradictory evidence across attempts need a separate risk-control design.
+- [Manual conflict resolution and late contradictory evidence across attempts](late-evidence-review.md): v1.1 characterization and proposed risk-control design; implementation pending.
 - No real customer validation has been performed.
 - Daily summary is grouped by operation creation day, not a settlement ledger; it includes each attempt separately.
 
