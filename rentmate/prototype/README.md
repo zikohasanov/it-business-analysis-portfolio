@@ -33,3 +33,7 @@ The initial account is a fictional student. Browse listings or the roommate disc
 - Future work: secure backend and authentication, moderation rules, server-side validation, tested listing APIs, privacy review, and user research.
 
 See [product case study](../README.md) for proposed requirements and acceptance conditions.
+
+## Proposed cost decision aid
+
+The separate [monthly-cost helper](src/monthly-cost.js) does not modify the current UI or the old matching helper. Run `npm test` for 21 local checks (7 original, 2 old-behavior characterization, 12 proposed cost acceptance). The [BA design and integration limits](../monthly-cost-decision-aid.md) and [test evidence](MONTHLY_COST_TEST_RESULTS.txt) explain the scope. Previous Vite build evidence applies to the original frontend; it is not a new integrated test.
