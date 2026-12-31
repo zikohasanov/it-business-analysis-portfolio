@@ -75,3 +75,7 @@ Frontend prototype created with AI assistance. Backend, security, moderation con
 ## Market validation
 
 [Competitor review and proposed student discovery experiment](market-validation.md) compares existing local alternatives and defines a measurable decision-aid hypothesis. Public desk research only; interviews and demand validation remain pending.
+
+## Monthly cost decision aid (design increment)
+
+[Requirements, decision table, traceability and verification](monthly-cost-decision-aid.md): distinguish known subtotal from complete estimate, unknown costs from explicitly included charges, and affordability from missing data. The standalone proposed helper has 12 passing acceptance checks plus 2 characterization tests for the old helper; 7 original helper tests also passed when rerun (21 total). The existing frontend is not integrated with the new helper, and no new UI or backend verification is claimed.
