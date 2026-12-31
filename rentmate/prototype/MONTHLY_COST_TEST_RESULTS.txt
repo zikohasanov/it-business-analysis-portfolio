@@ -1,0 +1,33 @@
+
+> test
+> node --test tests/*.test.js
+
+✔ same-person and unknown matches are rejected (2.323665ms)
+✔ identical preferences between different profiles give full score (0.989981ms)
+✔ budget distance lowers score (0.787961ms)
+✔ smoking conflict lowers the shared lifestyle score (0.1847ms)
+✔ move-in date mismatch lowers score (0.116794ms)
+✔ monthly total includes utility charges but excludes one-off deposit (0.130809ms)
+✔ formatters handle empty input (0.199675ms)
+✔ C01: old helper silently treats missing utilities as zero (characterization) (2.055431ms)
+✔ C02: old helper allows negative charges and malformed amount NaN (characterization) (0.564575ms)
+✔ AC01: complete estimate and money in integer minor units (0.36492ms)
+✔ AC02: exact budget is within (0.212835ms)
+✔ AC03: unknown amount never silently becomes zero (1.311284ms)
+✔ AC04: absent field is unknown; explicitly included charge is zero (0.204315ms)
+✔ AC05: known subtotal already over budget even if estimate incomplete (0.127591ms)
+✔ AC06: incomplete subtotal equal to budget remains unknown (0.08035ms)
+✔ AC07: complete estimate over budget (0.174984ms)
+✔ AC08: one-off deposit does not alter recurring cost (0.408834ms)
+✔ AC09: no budget is distinct from explicit zero (0.179634ms)
+✔ AC10: invalid, negative, fractional and string amounts rejected (1.151501ms)
+✔ AC11: overflow rejected instead of returning imprecise money (0.143176ms)
+✔ AC12: all unknown does not imply zero-cost housing (0.365456ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.208394
