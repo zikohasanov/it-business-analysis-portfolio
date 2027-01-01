@@ -56,6 +56,7 @@ curl http://127.0.0.1:8000/appointments/REF/history \
 | POST | /appointments/REF/status | Apply state transition (status, optional reason) |
 | GET | /appointments/REF/history | Audit trail |
 | GET | /staff/queue | Staff queue |
+| GET | /staff/overdue | Staff-only read-only BOOKED candidates at least five minutes late, oldest first |
 
 Responses: 200/201 success, 400 invalid input, 403 demo-role restriction, 404 missing entity, 409 conflict or invalid status transition.
 
@@ -64,7 +65,7 @@ Responses: 200/201 success, 400 invalid input, 403 demo-role restriction, 404 mi
 - FR-01: Filter active, unallocated slots by clinic or provider.
 - FR-02/03: Unique provider/start constraint on slots; unique non-cancelled appointment index on each slot; transactional booking with generated reference. One reservation wins when two simultaneous threads book the same slot.
 - FR-04/05: Cancellation records a reason and reopens the slot. Failed reschedule rolls back entirely instead of losing the original booking.
-- FR-07: Staff can manually set REVIEW and make a documented no-show decision. No automated lateness policy.
+- FR-07: Staff can manually set REVIEW and make a documented no-show decision. The read-only overdue queue implements a proposed five-minute eligibility rule; it makes no automatic review or no-show decisions.
 - FR-09: Demonstrates owner vs staff access decisions with intentionally synthetic actor headers. These are not authentication.
 - FR-10: Status and reschedule changes write same-transaction actor, old/new state, reason and timestamp records.
 
@@ -85,10 +86,12 @@ stateDiagram-v2
 
 ## Tests and limitations
 
-13 automated tests passed locally, including a concurrent booking test, successful and failed reschedule, access rejection, required reasons, terminal states, audit and a seven-check HTTP workflow. These are prototype tests, not real-user acceptance or security validation.
+26 automated tests passed locally (13 original and 13 new read-only overdue-queue tests), including a concurrent booking test, successful and failed reschedule, access rejection, required reasons, terminal states, audit and a seven-check HTTP workflow. These are prototype tests, not real-user acceptance or security validation.
 
 - `mednova.py`: schema, transactional domain logic, CLI and JSON API.
 - `test_mednova.py`: executable unit and HTTP smoke tests.
 - In-memory SQLite: data is lost on restart. No real patient names, health information, payment data or contact details.
 - Demo actor headers are deliberately forgeable for local testing. Real authentication, granular staff/clinic authorization, transport security and audit retention are unimplemented. Do not host or enter real data.
-- Fixed single-capacity, non-overlapping synthetic slots; no real clinician schedules, reminders, automated late detection or verified user interviews. Expiration/timing enforcement and cross-process production load testing remain future work.
+- Fixed single-capacity, non-overlapping synthetic slots; no real clinician schedules, reminders, scheduled late detection or verified user interviews. Expiration/timing enforcement and cross-process production load testing remain future work.
+
+The [v1.2 worklist decision table and test traceability](../overdue-review-queue.md) explains the extra endpoint, clock boundary and limitations. The demo seed uses future dates; deterministic tests inject the clock and historical synthetic slot starts.

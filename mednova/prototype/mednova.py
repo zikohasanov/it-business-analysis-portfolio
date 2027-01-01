@@ -24,7 +24,8 @@ class Forbidden(ValueError):
 
 class AppointmentStore:
     """Single-process prototype; DB uniqueness enforces one active booking per slot."""
-    def __init__(self, path=":memory:"):
+    def __init__(self, path=":memory:", *, clock=None):
+        self.clock = clock if clock is not None else lambda: datetime.now(timezone.utc)
         self.conn = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.lock = RLock()
@@ -170,6 +171,42 @@ class AppointmentStore:
             return [dict(r) for r in self.conn.execute(
                 "SELECT * FROM appointments WHERE status IN ('BOOKED','REVIEW','CHECKED_IN')")]
 
+    def overdue_queue(self, actor):
+        """Read-only snapshot of BOOKED appointments at least five minutes late.
+
+        A candidate is not automatically moved to REVIEW or marked NO_SHOW.
+        Clock is server-owned; the injectable clock is for deterministic tests.
+        """
+        if actor != "demo-staff":
+            raise Forbidden("Staff role required")
+
+        def utc_instant(value):
+            if value.tzinfo is None or value.utcoffset() is None:
+                raise ValueError("Timestamp must have a timezone")
+            return value.astimezone(timezone.utc)
+
+        with self.lock:
+            now = utc_instant(self.clock())
+            rows = self.conn.execute("""
+                SELECT a.id, a.slot_id, s.clinic, s.start_at
+                FROM appointments a JOIN slots s ON a.slot_id=s.id
+                WHERE a.status='BOOKED'
+            """).fetchall()
+            candidates = []
+            for row in rows:
+                start = utc_instant(datetime.fromisoformat(row["start_at"]))
+                elapsed = now - start
+                if elapsed >= timedelta(minutes=5):
+                    candidates.append((start, {
+                        "id": row["id"],
+                        "slot_id": row["slot_id"],
+                        "clinic": row["clinic"],
+                        "start_at": start.isoformat(),
+                        "late_seconds": int(elapsed.total_seconds()),
+                    }))
+            candidates.sort(key=lambda item: (item[0], item[1]["id"]))
+            return [info for _, info in candidates]
+
 
 def make_handler(store):
     class Handler(BaseHTTPRequestHandler):
@@ -212,6 +249,8 @@ def make_handler(store):
                     return 200, store.available(q.get("clinic", [None])[0], q.get("clinician", [None])[0])
                 if parts == ["staff", "queue"]:
                     return 200, store.staff_queue(self.actor())
+                if parts == ["staff", "overdue"]:
+                    return 200, store.overdue_queue(self.actor())
                 if len(parts) == 2 and parts[0] == "appointments":
                     return 200, store.get(parts[1], self.actor())
                 if len(parts) == 3 and parts[0] == "appointments" and parts[2] == "history":

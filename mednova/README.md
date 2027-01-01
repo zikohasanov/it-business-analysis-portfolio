@@ -72,8 +72,12 @@ The original learning exercise produced a draft BRD/SRS and acceptance criteria.
 
 ## Runnable code
 
-[Open the prototype and setup instructions](prototype/README.md). The Python/SQLite demo illustrates booking conflicts, appointment lifecycle and simulated access decisions. Thirteen local tests passed, including concurrent booking and a local HTTP workflow. It is not a production healthcare system: data is synthetic and in-memory, authentication is simulated, and reminders and deployment are not implemented.
+[Open the prototype and setup instructions](prototype/README.md). The Python/SQLite demo illustrates booking conflicts, appointment lifecycle and simulated access decisions. Twenty-six local tests passed, including concurrent booking, a local HTTP workflow and 13 new overdue-queue checks. It is not a production healthcare system: data is synthetic and in-memory, authentication is simulated, and reminders and deployment are not implemented.
 
 ## Requirements traceability and acceptance readiness
 
 [MedNova v1.1 requirements traceability matrix and five-minute late-review design](acceptance-traceability.md) maps all ten functional requirements to existing test evidence, exposes the unmet reminder and contact workflows, and defines twelve draft acceptance cases for a proposed policy. Existing 13 tests were re-run successfully on 2026-12-29; no new implementation or production UAT is claimed.
+
+## v1.2 read-only overdue queue
+
+[Overdue review queue](overdue-review-queue.md) implements a staff-only, five-minute eligibility snapshot with no automatic cancellation or state mutation. FR-07 remains partial: review events, contact attempts and stale-decision protection are still open. Local verification: 26/26 tests passed on 2027-01-01 (13 original + 13 new).

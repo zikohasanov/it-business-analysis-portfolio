@@ -87,3 +87,7 @@ LAT-06 and LAT-07 extend existing reschedule/cancellation behavior into REVIEW a
 | P2 | Stakeholder UAT | Staff and patient scenarios, approved policy, traceable evidence; never real data in this demo. |
 
 **Interview discussion:** Why is a green test run not the same as completed requirements? FR-07 is the clearest example: manual review works, but the five-minute rule and contact workflow remain to be built. This distinction prevents a BA from promising readiness on the basis of a misleading aggregate pass rate.
+
+## v1.2 follow-up (2027-01-01)
+
+The preceding matrix is the v1.1 historical baseline. [v1.2 overdue review queue](overdue-review-queue.md) implements the read-only portion of FR-07 with 13 additional passing local tests (26/26 total). No state changes or persisted tasks occur during reads. FR-07 remains partial; FR-06/08 are unchanged, and stale-decision and real access-control gates remain open.
