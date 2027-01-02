@@ -91,3 +91,7 @@ LAT-06 and LAT-07 extend existing reschedule/cancellation behavior into REVIEW a
 ## v1.2 follow-up (2027-01-01)
 
 The preceding matrix is the v1.1 historical baseline. [v1.2 overdue review queue](overdue-review-queue.md) implements the read-only portion of FR-07 with 13 additional passing local tests (26/26 total). No state changes or persisted tasks occur during reads. FR-07 remains partial; FR-06/08 are unchanged, and stale-decision and real access-control gates remain open.
+
+## Follow-up verification (2027-01-02)
+
+[Overdue workflow verification](overdue-workflow-verification.md) reran all 26 existing tests and exercised nine separate HTTP checks. W08 and W09 provide direct local evidence for LAT-06 and LAT-07 in REVIEW context; broader timing and operational policy are still unvalidated. G01 reproduces a stale review after reschedule (related to LAT-08); the proposed revision-token conflict gate SD-01..08 is not implemented. No additional unit tests or production UAT claimed.

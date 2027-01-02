@@ -81,3 +81,7 @@ python -m unittest -v
 - Forgeable local demo headers are not secure authentication. Cross-clinic authorization, multi-process snapshot consistency, database growth/performance, retention, operational testing and demand validation are pending. No real patient data, claims of reduced no-shows, or UAT.
 
 **Interview takeaway:** Reading an overdue list must not change appointment status. A deterministic boundary test and a locked snapshot give evidence of a concrete requirement while keeping future clinical decisions explicit and reviewable.
+
+## Reproducible review walkthrough (2027-01-02)
+
+[Observed HTTP walkthrough and stale-decision risk](overdue-workflow-verification.md) provides new local evidence for LAT-06/07 and reproduces a stale action after rescheduling. The preceding v1.2 implementation summary remains historical; the proposed revision-token conflict gate is still unimplemented.

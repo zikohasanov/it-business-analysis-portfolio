@@ -95,3 +95,7 @@ stateDiagram-v2
 - Fixed single-capacity, non-overlapping synthetic slots; no real clinician schedules, reminders, scheduled late detection or verified user interviews. Expiration/timing enforcement and cross-process production load testing remain future work.
 
 The [v1.2 worklist decision table and test traceability](../overdue-review-queue.md) explains the extra endpoint, clock boundary and limitations. The demo seed uses future dates; deterministic tests inject the clock and historical synthetic slot starts.
+
+## Reproduce the overdue worklist with a fixed fixture
+
+Run `python demo_overdue_workflow.py` in this directory. It starts an isolated loopback HTTP server with in-memory synthetic appointments, exercises the existing 09:04:59/09:05:00 boundary and REVIEW-context reschedule/cancellation, then shuts down. The separate walkthrough reports a known stale-decision gap (not a successful test) and does not alter the normal demo seed or business logic. [Observed results and proposed acceptance criteria](../overdue-workflow-verification.md).

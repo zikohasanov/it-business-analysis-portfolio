@@ -81,3 +81,7 @@ The original learning exercise produced a draft BRD/SRS and acceptance criteria.
 ## v1.2 read-only overdue queue
 
 [Overdue review queue](overdue-review-queue.md) implements a staff-only, five-minute eligibility snapshot with no automatic cancellation or state mutation. FR-07 remains partial: review events, contact attempts and stale-decision protection are still open. Local verification: 26/26 tests passed on 2027-01-01 (13 original + 13 new).
+
+## Reproducible workflow verification (2027-01-02)
+
+[HTTP walkthrough and stale-decision analysis](overdue-workflow-verification.md) demonstrates the actual queue boundary and REVIEW-context cases through a deterministic synthetic fixture. Nine separate scenario checks passed, and it exposed a stale-review gap after rescheduling. The existing 26 automated tests were rerun and passed; no business logic was changed and the proposed revision-token contract remains unimplemented.
